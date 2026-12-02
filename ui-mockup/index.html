@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Dictionary Book – UI mẫu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#3b2a1a;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 10px;
+background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55)),repeating-linear-gradient(92deg,#6b4423 0 14px,#5e3b1d 14px 17px,#704a27 17px 33px,#583618 33px 36px)}
+.cover{width:min(86vw,340px);aspect-ratio:3/4;background:radial-gradient(circle at 30% 20%,#7a3a26,#4a1f14);border-left:14px solid rgba(0,0,0,.4);border-radius:6px 16px 16px 6px;box-shadow:inset 0 0 40px #0009,0 20px 40px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9a24b;text-align:center;padding:24px}
+.cover h1{margin:.3em 0}.btn{background:#c9a24b;color:#5b2a1c;border:0;border-radius:99px;padding:12px 28px;font:700 18px Georgia;cursor:pointer}
+#book{display:none;width:min(96vw,860px)}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.bar input{flex:1;min-width:180px;padding:9px 16px;border-radius:99px;border:1px solid #c9a24b;background:#f6ebcf}
+.az{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-bottom:10px}.az b{width:26px;height:26px;display:grid;place-items:center;background:#f6ebcf;color:#5b2a1c;border-radius:4px;font-size:13px;cursor:pointer}.az b.off{opacity:.3}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 25px 50px #000a;border-radius:6px;min-height:430px}
+.pg{background:#f6ebcf;padding:26px;display:flex;flex-direction:column;border:1px solid #d9c391;text-align:center}.bd{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.no{font-size:12px;opacity:.5;padding-top:8px}.sp{width:38px;height:38px;border-radius:50%;border:0;background:#5b2a1c;color:#c9a24b;font-size:17px;cursor:pointer}
+.l{background:linear-gradient(90deg,#0000,#0000 90%,#0003),#f6ebcf;border-radius:6px 0 0 6px;justify-content:center}.r{background:linear-gradient(270deg,#0000,#0000 90%,#0003),#f6ebcf;border-radius:0 6px 6px 0;position:relative}
+.l h2{font-size:clamp(26px,5vw,40px);margin:0}.row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}.ipa{font-style:italic;opacity:.7;font-size:18px}.vi{width:100%;border-top:1px solid #3b2a1a55;padding-top:10px;font-size:24px;font-weight:700;color:#5b2a1c}
+small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;display:block}.tag{background:#065f46;color:#fff;padding:2px 9px;border-radius:4px;font-size:12px}
+h3{margin:0;color:#5b2a1c;font-size:15px}.r p{margin:2px 0 0;line-height:1.5;font-size:15px}
+.rib{position:absolute;top:0;right:22px;width:30px;height:52px;background:#b91c1c;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.marks{position:absolute;right:-6px;top:30px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%)}.marks span{background:#b91c1c;color:#fff;font-size:12px;padding:4px 8px;border-radius:0 5px 5px 0}
+.nav{display:flex;justify-content:center;gap:18px;margin-top:12px;color:#f6ebcf}.nav button{background:#f6ebcf33;color:#f6ebcf;border:0;padding:6px 16px;border-radius:6px;cursor:pointer}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}.tabs button,.ctl button{border:0;border-radius:99px;padding:7px 16px;background:#f6ebcf33;color:#f6ebcf;cursor:pointer;font:15px Georgia}.tabs .on,.ctl .on{background:#c9a24b;color:#5b2a1c;font-weight:700}
+.geo{display:inline-block;background:#065f46;color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;text-decoration:none}
+.ctl{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}.fc{perspective:1000px;width:min(92vw,520px);height:340px;margin:0 auto;cursor:pointer}.fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.fi.f{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;background:#f6ebcf;border-radius:12px;box-shadow:0 20px 40px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}.fc .bk{transform:rotateY(180deg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.stat{background:#f6ebcf;border-radius:8px;padding:12px;text-align:center}.stat b{display:block;font-size:30px;color:#5b2a1c}.stat small{font-size:11px}
+.q{background:#f6ebcf;border-radius:12px;padding:22px;max-width:640px;margin:0 auto;box-shadow:0 20px 40px #000a}.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border-radius:8px;border:1px solid #c9a24b88;background:#fff8;font:16px Georgia;cursor:pointer}.opt.ok{background:#059669;color:#fff}.opt.no{background:#dc2626;color:#fff}
+@media(max-width:640px){.spread{grid-template-columns:1fr}.marks{display:none}.l,.r{border-radius:6px}}
+.flip{animation:f .5s}@keyframes f{from{transform:perspective(900px) rotateY(-35deg);opacity:.2}to{transform:none;opacity:1}}
+</style></head><body>
+<div id="cv" style="display:flex;flex-direction:column;align-items:center;gap:22px">
+ <div class="cover"><div style="font-size:46px">∑ ∫ π</div><h1>Math Dictionary Book</h1><i>Từ điển thuật ngữ Toán học Anh – Việt</i></div>
+ <button class="btn" onclick="cv.style.display='none';book.style.display='block'">Open Dictionary</button>
+</div>
+<div id="book">
+ <div class="tabs"><button class="on" onclick="tab('d',this)">📖 Từ điển</button><button onclick="tab('f',this)">🃏 Flashcard</button><button onclick="tab('q',this)">📝 Trắc nghiệm</button></div>
+ <div id="td">
+ <div class="bar"><input id="q" placeholder="Tìm thuật ngữ (Anh hoặc Việt)…" oninput="filt()"></div>
+ <div class="az" id="az"></div>
+ <div class="spread" id="sp"></div>
+ <div class="nav"><button onclick="go(-1)">◀ Trước</button><span id="pos"></span><button onclick="go(1)">Sau ▶</button></div>
+ </div>
+ <div id="tf" style="display:none"></div><div id="tq" style="display:none"></div>
+ <p style="text-align:center;color:#f6ebcf99;font-size:12px">Bản mẫu giao diện – dữ liệu minh họa. Bản thật đọc dữ liệu từ MySQL.</p>
+</div>
+<script>
+const D=[["Asymptote","/ˈæsɪmptoʊt/","Tiệm cận","Geometry","Line approached by a curve at infinity.","Đường thẳng mà khoảng cách đến đường cong tiến về 0 ở vô cực.","y = x"],
+["Circle","/ˈsɜːrkəl/","Đường tròn","Geometry","Set of points at a fixed distance from a center.","Quỹ tích điểm cách đều một điểm cố định.","x²+y²=25"],
+["Dot product","/dɑːt ˈprɑːdʌkt/","Tích vô hướng","Algebra","Scalar product of two vectors.","Tích dùng để đo mức độ cùng hướng của hai vectơ.","(1,2)·(3,4)=11"],
+["Ellipse","/ɪˈlɪps/","Ellipse","Geometry","Locus of points with constant sum of distances to two foci.","Quỹ tích điểm có tổng khoảng cách đến hai tiêu điểm không đổi.","x²/25+y²/16=1"],
+["Parabola","/pəˈræbələ/","Parabola","Geometry","Locus of points equidistant from a focus and a directrix.","Quỹ tích điểm cách đều tiêu điểm và đường chuẩn.","y²=4x"]];
+let L=D,i=0,M=new Set([1]);
+const az=document.getElementById('az');
+function say(n){const u=new SpeechSynthesisUtterance(n.replace(/\(.*?\)/g,'').trim());u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function draw(){az.innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<b class="${L.some(t=>t[0][0]==c)?'':'off'}" onclick="jump('${c}')">${c}</b>`).join('');
+ sp.className='spread flip';void sp.offsetWidth;
+ if(!L.length){sp.innerHTML='<p style="color:#f6ebcf">Không tìm thấy.</p>';return}
+ const t=L[i],n=1+2*i;
+ sp.innerHTML=`<div class="pg l"><div class="bd"><div class="row"><h2>${t[0]}</h2><button class="sp" title="Nghe phát âm" onclick="say('${t[0]}')">🔊</button></div><div class="ipa">${t[1]}</div><div class="vi"><small>Nghĩa tiếng Việt</small>${t[2]}</div></div><div class="no">${n}</div></div>
+ <div class="pg r"><div class="rib" style="background:${M.has(D.indexOf(t))?'#b91c1c':'#3b2a1a33'}" onclick="mk()"></div>
+ <div class="bd"><span class="tag">${t[3]}</span><div><h3>Definition</h3><p>${t[4]}</p></div><div><h3>Định nghĩa</h3><p>${t[5]}</p></div><div><h3>Example</h3><p><i>${t[6]}</i></p></div>${t[3]=='Geometry'?`<a class="geo" target="_blank" href="https://www.geogebra.org/search/${t[0]}">📐 Xem trên GeoGebra</a>`:''}</div><div class="no">${n+1}</div>
+ <div class="marks">${[...M].map(k=>`<span>${D[k][0]}</span>`).join('')}</div></div>`;
+ pos.textContent=`${i+1} / ${L.length}`}
+function go(n){i=Math.max(0,Math.min(L.length-1,i+n));draw()}
+function jump(c){const k=L.findIndex(t=>t[0][0]==c);if(k>=0){i=k;draw()}}
+function mk(){const k=D.indexOf(L[i]);M.has(k)?M.delete(k):M.add(k);draw()}
+function filt(){const s=q.value.toLowerCase();L=D.filter(t=>t[0].toLowerCase().includes(s)||t[2].toLowerCase().includes(s));i=0;draw()}
+draw();
+/* ---- Flashcard ---- */
+let fm='en',fo=[...D],fi=0,fl=false;
+function drawF(){const t=fo[fi],en=fm=='en';
+ tf.innerHTML=`<div class="ctl"><button class="${en?'on':''}" onclick="fm='en';fl=false;drawF()">Anh-Việt</button><button class="${en?'':'on'}" onclick="fm='vi';fl=false;drawF()">Việt-Anh</button></div>
+ <div class="fc" onclick="fl=!fl;drawF()"><div class="fi ${fl?'f':''}">
+  <div class="face">${en?`<div class="row"><h2 style="margin:0;font-size:36px">${t[0]}</h2><button class="sp" onclick="event.stopPropagation();say('${t[0]}')">🔊</button></div><div class="ipa">${t[1]}</div>`:`<h2 style="margin:0;color:#5b2a1c">${t[2]}</h2>`}<small>Chạm để lật thẻ</small></div>
+  <div class="face bk">${en?`<b style="font-size:22px;color:#5b2a1c">${t[2]}</b>`:`<div class="row"><h3 style="margin:0;font-size:26px">${t[0]}</h3><button class="sp" onclick="event.stopPropagation();say('${t[0]}')">🔊</button></div><div class="ipa">${t[1]}</div>`}
+   <p style="margin:0;font-size:14px"><b>Định nghĩa:</b> ${t[5]}</p><p style="margin:0;font-size:14px"><b>Definition:</b> ${t[4]}</p><p style="margin:0;font-size:14px"><i><b>Example:</b> ${t[6]}</i></p></div></div></div>
+ <div class="ctl"><button onclick="fi=Math.max(0,fi-1);fl=false;drawF()">◀ Trước</button><button class="on" onclick="fo=[...D].sort(()=>Math.random()-.5);fi=0;fl=false;drawF()">🔀 Xáo trộn</button><button onclick="fi=Math.min(fo.length-1,fi+1);fl=false;drawF()">Sau ▶</button></div>
+ <p style="text-align:center;color:#f6ebcf">${fi+1} / ${fo.length}</p>`}
+/* ---- Trắc nghiệm ---- */
+let qi=0,qs=0,done=0,ans=null;
+function drawQ(){const t=D[qi%D.length],opts=[...D].sort(()=>Math.random()-.5).filter(x=>x!=t).slice(0,3).concat([t]).sort((a,b)=>a[2]<b[2]?-1:1);
+ tq.innerHTML=`<div class="stats"><div class="stat"><small>TỈ LỆ HOÀN THÀNH</small><b>${Math.round(100*qs/D.length)}%</b><small>${qs}/${D.length} từ đã đúng</small></div><div class="stat"><small>ĐIỂM QUIZ GẦN NHẤT</small><b>${done?qs+'/'+done:'—'}</b></div><div class="stat"><small>ĐIỂM TRUNG BÌNH</small><b>${done?(10*qs/done).toFixed(1)+'/10':'—'}</b></div><div class="stat"><small>TỪ CẦN ÔN TẬP</small><b>${done-qs}</b></div></div>
+ <div class="q"><small>Nghĩa tiếng Việt của thuật ngữ</small><h2 style="text-align:center;margin:8px 0">${t[0]}</h2>${opts.map(o=>`<button class="opt ${ans?(o==t?'ok':o==ans?'no':''):''}" onclick="pick(${D.indexOf(o)})">${o[2]}</button>`).join('')}
+ ${ans?`<p style="margin:10px 0 0"><b>${ans==t?'✔ Chính xác!':'✘ Chưa đúng'}</b> — ${t[4]}</p><button class="btn" style="margin-top:10px;font-size:15px;padding:8px 22px" onclick="qi++;ans=null;drawQ()">Câu tiếp ▶</button>`:''}</div>`}
+function pick(k){if(ans)return;ans=D[k];done++;if(D[k]==D[qi%D.length])qs++;drawQ()}
+function tab(k,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');td.style.display=k=='d'?'':'none';tf.style.display=k=='f'?'':'none';tq.style.display=k=='q'?'':'none';if(k=='f')drawF();if(k=='q')drawQ()}
+</script></body></html>

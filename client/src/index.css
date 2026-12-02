@@ -1,0 +1,24 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+body {
+  @apply font-body text-ink min-h-screen;
+  /* nền bàn gỗ */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%),
+    repeating-linear-gradient(92deg, #6b4423 0 14px, #5e3b1d 14px 17px, #704a27 17px 33px, #583618 33px 36px);
+}
+/* giấy sách: vàng nhạt + bóng gáy */
+.paper { background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,0) 10%), #f6ebcf; border: 1px solid #d9c391; }
+.paper.is-right { background: linear-gradient(270deg, rgba(0,0,0,.18), rgba(0,0,0,0) 10%), #f6ebcf; }
+.cover-leather { background: radial-gradient(circle at 30% 20%, #7a3a26, #4a1f14); box-shadow: inset 0 0 40px rgba(0,0,0,.6), 0 20px 40px rgba(0,0,0,.6); }
+.ribbon { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.katex { font-size: 1.05em; }
+
+/* flashcard lật 3D */
+.flip-card { perspective: 1200px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+
+/* ảnh công thức có nền trắng: hòa vào màu giấy sách */
+.paper img { mix-blend-mode: multiply; }
